@@ -11,7 +11,7 @@ function setSessionCookie(response, token) {
     const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
     response.setHeader(
         "Set-Cookie",
-        `${COOKIE_NAME}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_DAYS * 24 * 60 * 60}${secure}`
+        `${COOKIE_NAME}=${token}; HttpOnly; SameSite=${process.env.NODE_ENV === "production" ? "None" : "Lax"}; Path=/; Max-Age=${SESSION_DAYS * 24 * 60 * 60}${secure}`
     );
 }
 
@@ -19,7 +19,7 @@ function clearSessionCookie(response) {
     const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
     response.setHeader(
         "Set-Cookie",
-        `${COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure}`
+        `${COOKIE_NAME}=; HttpOnly; SameSite=${process.env.NODE_ENV === "production" ? "None" : "Lax"}; Path=/; Max-Age=0${secure}`
     );
 }
 
