@@ -28,7 +28,7 @@ Login Details| Demo Credentials
 📧 Email| "judge@gmail.com
 🔐 Password| judge12345678
 
-🌐 Live Website: https://clari-scope-intelligence.vercel.app/
+🌐 Live Website:https://clariscope-tau.vercel.app
 
 How to access the demo
 
